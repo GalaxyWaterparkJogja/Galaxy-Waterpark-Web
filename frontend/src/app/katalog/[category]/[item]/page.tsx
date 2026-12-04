@@ -1,19 +1,30 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { connection } from "next/server";
 import { KatalogPage as KatalogView } from "@/components/features/katalog/katalog-page";
-import { catalogGroups } from "@/components/features/katalog/catalog-data";
+import {
+  catalogGroups,
+  catalogItems,
+} from "@/components/features/katalog/catalog-data";
 import {
   fetchAllPublicCatalogs,
   resolveCatalogItemsForGroup,
 } from "@/services/catalog-service";
 import { getSiteUrl, serializeJsonLd, toAbsoluteSiteUrl } from "@/lib/seo";
 
-export const fetchCache = "default-cache";
+export const revalidate = 60;
 
 type Props = {
   params: Promise<{ category: string; item: string }>;
 };
+
+export function generateStaticParams() {
+  return catalogGroups.flatMap((group) =>
+    catalogItems(group).map((entry) => ({
+      category: group.id,
+      item: entry.id,
+    })),
+  );
+}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { category, item: itemId } = await params;
@@ -63,7 +74,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function KatalogItemPage({ params }: Props) {
-  await connection();
   const { category, item: itemId } = await params;
   const group = catalogGroups.find((entry) => entry.id === category);
   if (!group) notFound();

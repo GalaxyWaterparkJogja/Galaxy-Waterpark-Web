@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { connection } from "next/server";
 import { EventPage as EventView } from "@/components/features/event/event-page";
 import {
   BUSINESS_ADDRESS,
@@ -9,7 +8,7 @@ import {
 } from "@/lib/seo";
 import { getSafeEvents } from "@/services/content-service";
 
-export const fetchCache = "default-cache";
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Event & Agenda Kegiatan",
@@ -42,7 +41,6 @@ export const metadata: Metadata = {
 };
 
 export default async function EventPage() {
-  await connection();
   const siteUrl = getSiteUrl();
   const events = await getSafeEvents();
 

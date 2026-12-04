@@ -1,4 +1,3 @@
-import { connection } from "next/server";
 import { catalogGroups } from "@/components/features/katalog/catalog-data";
 import { renderLlmsTxt } from "@/lib/llms-txt";
 import { getSiteUrl } from "@/lib/seo";
@@ -13,10 +12,9 @@ import {
 } from "@/services/content-service";
 import { fetchPublicProfile } from "@/services/landing-service";
 
-export const fetchCache = "default-cache";
+export const revalidate = 60;
 
 export async function GET() {
-  await connection();
   const [content, profile, catalogRecords, promos, events] = await Promise.all([
     getSafeLandingContent(),
     fetchPublicProfile(),
@@ -50,7 +48,7 @@ export async function GET() {
     status: 200,
     headers: {
       "Content-Type": "text/markdown; charset=utf-8",
-      "Cache-Control": "no-store, no-cache, must-revalidate",
+      "Cache-Control": "public, max-age=0, s-maxage=60, stale-while-revalidate=300",
     },
   });
 }

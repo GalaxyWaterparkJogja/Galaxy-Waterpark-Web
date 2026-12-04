@@ -10,6 +10,9 @@ import { getApiBaseUrl } from "@/services/api-client";
 const ALLOWED_PATHS = new Set([
   "/",
   "/katalog",
+  "/katalog/family",
+  "/katalog/sports-wellness",
+  "/katalog/facilities",
   "/katalog/[category]",
   "/katalog/[category]/[item]",
   "/promo",
@@ -33,7 +36,7 @@ async function verifyAdminBearerToken(authHeader: string): Promise<boolean> {
       Authorization: authHeader,
     },
     cache: "no-store",
-    signal: AbortSignal.timeout(5_000),
+    signal: AbortSignal.timeout(8_000),
   });
   return response.ok;
 }

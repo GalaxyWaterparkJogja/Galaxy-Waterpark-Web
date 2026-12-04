@@ -10,6 +10,7 @@ import type { CatalogGroupData, CatalogItemData } from "@/types/public-pages";
 import { apiClient, resolveApiAssetUrl } from "./api-client";
 
 const imageRoot = "/images/figma/catalog";
+const PUBLIC_CATALOG_REVALIDATE_SECONDS = 60;
 
 export type PublicCatalogRecordsMap = Partial<
   Record<CatalogGroup["id"], PublicCatalogRecord[]>
@@ -58,8 +59,10 @@ export async function fetchPublicCatalog(
   const requestOptions: RequestInit =
     typeof window === "undefined"
       ? {
-          cache: "force-cache",
-          next: { tags: [PUBLIC_CACHE_TAGS.catalogs] },
+          next: {
+            revalidate: PUBLIC_CATALOG_REVALIDATE_SECONDS,
+            tags: [PUBLIC_CACHE_TAGS.catalogs],
+          },
         }
       : { cache: "no-store" };
   const response = await apiClient<PublicCatalogRecord[]>(endpoint, requestOptions);

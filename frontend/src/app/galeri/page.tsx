@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import { connection } from "next/server";
 import { GaleriPage as GaleriView } from "@/components/features/galeri/galeri-page";
 import { getSiteUrl, serializeJsonLd, toAbsoluteSiteUrl } from "@/lib/seo";
 import { getSafeGalleryPhotos } from "@/services/content-service";
 
-export const fetchCache = "default-cache";
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Galeri Foto Wahana & Suasana",
@@ -37,7 +36,6 @@ export const metadata: Metadata = {
 };
 
 export default async function GaleriPage() {
-  await connection();
   const siteUrl = getSiteUrl();
   const photos = await getSafeGalleryPhotos();
 

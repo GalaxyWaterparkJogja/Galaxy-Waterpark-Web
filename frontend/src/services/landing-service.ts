@@ -10,6 +10,8 @@ import {
 } from "./promo-event-service";
 import { apiClient, resolveApiAssetUrl } from "./api-client";
 
+const PUBLIC_LANDING_REVALIDATE_SECONDS = 60;
+
 /**
  * Maximum approved reviews fetched and rendered on the landing carousel.
  * Backend `/public/reviews` enforces SQL LIMIT (hard-capped at 20), so even
@@ -125,8 +127,10 @@ export const fetchPublicProfile = cache(async (): Promise<PublicProfileRecord | 
     const requestOptions: RequestInit =
       typeof window === "undefined"
         ? {
-            cache: "force-cache",
-            next: { tags: [PUBLIC_CACHE_TAGS.profile] },
+            next: {
+              revalidate: PUBLIC_LANDING_REVALIDATE_SECONDS,
+              tags: [PUBLIC_CACHE_TAGS.profile],
+            },
           }
         : { cache: "no-store" };
     const response = await apiClient<PublicProfileRecord>(
@@ -155,23 +159,31 @@ export const getLandingContent = cache(async (): Promise<LandingContent> => {
     fetchPublicEvents(),
     fetchPublicProfile(),
     apiClient<PublicTicketRecord[]>("/public/tickets", {
-      cache: "force-cache",
-      next: { tags: [PUBLIC_CACHE_TAGS.tickets] },
+      next: {
+        revalidate: PUBLIC_LANDING_REVALIDATE_SECONDS,
+        tags: [PUBLIC_CACHE_TAGS.tickets],
+      },
     }),
     apiClient<PublicScheduleRecord>("/public/schedule", {
-      cache: "force-cache",
-      next: { tags: [PUBLIC_CACHE_TAGS.schedule] },
+      next: {
+        revalidate: PUBLIC_LANDING_REVALIDATE_SECONDS,
+        tags: [PUBLIC_CACHE_TAGS.schedule],
+      },
     }).catch(() => ({ data: null as PublicScheduleRecord | null })),
     apiClient<PublicPartnerResponse>("/public/partners", {
-      cache: "force-cache",
-      next: { tags: [PUBLIC_CACHE_TAGS.partners] },
+      next: {
+        revalidate: PUBLIC_LANDING_REVALIDATE_SECONDS,
+        tags: [PUBLIC_CACHE_TAGS.partners],
+      },
     }).catch(() => ({
       data: { description: null, items: [] } as PublicPartnerResponse,
     })),
     apiClient<PublicReviewRecord[]>("/public/reviews", {
       params: { limit: LANDING_REVIEWS_LIMIT },
-      cache: "force-cache",
-      next: { tags: [PUBLIC_CACHE_TAGS.reviews] },
+      next: {
+        revalidate: PUBLIC_LANDING_REVALIDATE_SECONDS,
+        tags: [PUBLIC_CACHE_TAGS.reviews],
+      },
     })
       .then((response) => ({
         ok: true as const,

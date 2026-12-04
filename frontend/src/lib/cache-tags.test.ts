@@ -37,20 +37,37 @@ test("resolveRevalidationTargets maps every admin content mutation to matching t
   assert.deepEqual(resolveRevalidationTargets("/admin/reviews/3").tags, [
     PUBLIC_CACHE_TAGS.reviews,
   ]);
+  assert.deepEqual(resolveRevalidationTargets("/admin/catalogs/12").warmPaths, [
+    "/katalog",
+    "/katalog/family",
+    "/katalog/sports-wellness",
+    "/katalog/facilities",
+  ]);
+  assert.deepEqual(resolveRevalidationTargets("/admin/gallery/7?foo=1").warmPaths, [
+    "/galeri",
+  ]);
+  assert.deepEqual(resolveRevalidationTargets("/admin/promos-events").warmPaths, [
+    "/",
+    "/promo",
+    "/event",
+  ]);
 });
 
 test("resolveRevalidationTargets ignores auth/account endpoints", () => {
   assert.deepEqual(resolveRevalidationTargets("/admin/login"), {
     tags: [],
     paths: [],
+    warmPaths: [],
   });
   assert.deepEqual(resolveRevalidationTargets("/admin/logout"), {
     tags: [],
     paths: [],
+    warmPaths: [],
   });
   assert.deepEqual(resolveRevalidationTargets("/admin/account"), {
     tags: [],
     paths: [],
+    warmPaths: [],
   });
 });
 

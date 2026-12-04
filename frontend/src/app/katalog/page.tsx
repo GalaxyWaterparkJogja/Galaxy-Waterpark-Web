@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { connection } from "next/server";
 import { KatalogPage as KatalogView } from "@/components/features/katalog/katalog-page";
 import { catalogGroups } from "@/components/features/katalog/catalog-data";
 import {
@@ -8,7 +7,7 @@ import {
 } from "@/services/catalog-service";
 import { getSiteUrl, serializeJsonLd, toAbsoluteSiteUrl } from "@/lib/seo";
 
-export const fetchCache = "default-cache";
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Wahana & Fasilitas",
@@ -41,7 +40,6 @@ export const metadata: Metadata = {
 };
 
 export default async function KatalogPage() {
-  await connection();
   const siteUrl = getSiteUrl();
   const initialCatalogRecords = await fetchAllPublicCatalogs();
 

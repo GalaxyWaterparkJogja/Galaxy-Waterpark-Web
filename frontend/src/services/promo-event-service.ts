@@ -56,18 +56,24 @@ export function toEventCard(record: PublicPromoEvent): EventCard {
   };
 }
 
+const PUBLIC_PROMO_EVENT_REVALIDATE_SECONDS = 60;
+
 export async function fetchPublicPromotions(): Promise<PublicPromoEvent[]> {
   const response = await apiClient<PublicPromoEvent[]>("/public/promotions", {
-    cache: "force-cache",
-    next: { tags: [PUBLIC_CACHE_TAGS.promotions] },
+    next: {
+      revalidate: PUBLIC_PROMO_EVENT_REVALIDATE_SECONDS,
+      tags: [PUBLIC_CACHE_TAGS.promotions],
+    },
   });
   return response.data;
 }
 
 export async function fetchPublicEvents(): Promise<PublicPromoEvent[]> {
   const response = await apiClient<PublicPromoEvent[]>("/public/events", {
-    cache: "force-cache",
-    next: { tags: [PUBLIC_CACHE_TAGS.events] },
+    next: {
+      revalidate: PUBLIC_PROMO_EVENT_REVALIDATE_SECONDS,
+      tags: [PUBLIC_CACHE_TAGS.events],
+    },
   });
   return response.data;
 }

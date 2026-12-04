@@ -39,7 +39,28 @@ function getAdminApiBaseUrl(): string {
 }
 
 const MUTATION_METHODS = new Set(["POST", "PATCH", "PUT", "DELETE"]);
-const REVALIDATE_TIMEOUT_MS = 3_000;
+const REVALIDATE_TIMEOUT_MS = 15_000;
+
+async function postRevalidateOnce(
+  token: string,
+  targets: RevalidationTargets,
+): Promise<boolean> {
+  const response = await fetch("/api/revalidate", {
+    method: "POST",
+    headers: {
+      Accept: "application/json",
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify({
+      tags: targets.tags,
+      paths: targets.paths,
+    }),
+    signal: AbortSignal.timeout(REVALIDATE_TIMEOUT_MS),
+  });
+
+  return response.ok;
+}
 
 async function triggerPublicRevalidation(
   token: string,
@@ -48,20 +69,37 @@ async function triggerPublicRevalidation(
   if (typeof window === "undefined") return;
   if (targets.tags.length === 0 && targets.paths.length === 0) return;
 
-  try {
-    await fetch("/api/revalidate", {
-      method: "POST",
-      headers: {
-        Accept: "application/json",
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-      },
-      body: JSON.stringify(targets),
-      signal: AbortSignal.timeout(REVALIDATE_TIMEOUT_MS),
-    });
-  } catch {
-    // Never block or fail an already-persisted admin save if cache invalidation fails transiently.
+  let revalidated = false;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      revalidated = await postRevalidateOnce(token, targets);
+      if (revalidated) break;
+    } catch {
+      // Retry once in case lsnode was cold-starting after an idle exit.
+    }
+
+    if (attempt === 0) {
+      await new Promise((resolve) => setTimeout(resolve, 400));
+    }
   }
+
+  if (!revalidated || targets.warmPaths.length === 0) return;
+
+  // Immediately pull each affected ISR route after revalidateTag/revalidatePath
+  // finishes flushing so the fresh HTML, RSC, and fetch-cache are persisted to
+  // disk before an idle Node worker exit can clear in-memory tag state.
+  await Promise.allSettled(
+    targets.warmPaths.map((path) =>
+      fetch(path, {
+        method: "GET",
+        cache: "no-store",
+        headers: {
+          "x-revalidate-warm": "1",
+        },
+        signal: AbortSignal.timeout(REVALIDATE_TIMEOUT_MS),
+      }),
+    ),
+  );
 }
 
 export async function adminApiRequest<T>(

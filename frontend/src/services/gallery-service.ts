@@ -11,10 +11,14 @@ interface PublicGalleryRecord {
   event_date?: string | null;
 }
 
+const PUBLIC_GALLERY_REVALIDATE_SECONDS = 60;
+
 export async function getGalleryPhotos(): Promise<GalleryPhoto[]> {
   const response = await apiClient<PublicGalleryRecord[]>("/public/gallery", {
-    cache: "force-cache",
-    next: { tags: [PUBLIC_CACHE_TAGS.gallery] },
+    next: {
+      revalidate: PUBLIC_GALLERY_REVALIDATE_SECONDS,
+      tags: [PUBLIC_CACHE_TAGS.gallery],
+    },
   });
 
   return response.data.map((record) => ({

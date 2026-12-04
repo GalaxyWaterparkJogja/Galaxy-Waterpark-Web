@@ -27,6 +27,7 @@ export interface RevalidationPathTarget {
 export interface RevalidationTargets {
   tags: PublicCacheTag[];
   paths: RevalidationPathTarget[];
+  warmPaths: string[];
 }
 
 export function isKnownPublicCacheTag(value: string): value is PublicCacheTag {
@@ -47,10 +48,19 @@ export function resolveRevalidationTargets(
       tags: [PUBLIC_CACHE_TAGS.catalogs],
       paths: [
         { path: "/katalog" },
+        { path: "/katalog/family" },
+        { path: "/katalog/sports-wellness" },
+        { path: "/katalog/facilities" },
         { path: "/katalog/[category]", type: "page" },
         { path: "/katalog/[category]/[item]", type: "page" },
         { path: "/sitemap.xml" },
         { path: "/llms.txt" },
+      ],
+      warmPaths: [
+        "/katalog",
+        "/katalog/family",
+        "/katalog/sports-wellness",
+        "/katalog/facilities",
       ],
     };
   }
@@ -68,6 +78,7 @@ export function resolveRevalidationTargets(
         { path: "/event" },
         { path: "/llms.txt" },
       ],
+      warmPaths: ["/", "/promo", "/event"],
     };
   }
 
@@ -75,6 +86,7 @@ export function resolveRevalidationTargets(
     return {
       tags: [PUBLIC_CACHE_TAGS.partners],
       paths: [{ path: "/" }],
+      warmPaths: ["/"],
     };
   }
 
@@ -85,6 +97,7 @@ export function resolveRevalidationTargets(
     return {
       tags: [PUBLIC_CACHE_TAGS.profile],
       paths: [{ path: "/" }, { path: "/llms.txt" }],
+      warmPaths: ["/"],
     };
   }
 
@@ -92,6 +105,7 @@ export function resolveRevalidationTargets(
     return {
       tags: [PUBLIC_CACHE_TAGS.schedule],
       paths: [{ path: "/" }, { path: "/llms.txt" }],
+      warmPaths: ["/"],
     };
   }
 
@@ -99,6 +113,7 @@ export function resolveRevalidationTargets(
     return {
       tags: [PUBLIC_CACHE_TAGS.tickets],
       paths: [{ path: "/" }, { path: "/llms.txt" }],
+      warmPaths: ["/"],
     };
   }
 
@@ -106,6 +121,7 @@ export function resolveRevalidationTargets(
     return {
       tags: [PUBLIC_CACHE_TAGS.gallery],
       paths: [{ path: "/galeri" }],
+      warmPaths: ["/galeri"],
     };
   }
 
@@ -113,8 +129,9 @@ export function resolveRevalidationTargets(
     return {
       tags: [PUBLIC_CACHE_TAGS.reviews],
       paths: [{ path: "/" }],
+      warmPaths: ["/"],
     };
   }
 
-  return { tags: [], paths: [] };
+  return { tags: [], paths: [], warmPaths: [] };
 }
