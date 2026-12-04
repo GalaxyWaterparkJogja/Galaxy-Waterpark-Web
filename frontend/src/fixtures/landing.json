@@ -14,7 +14,7 @@
     "eyebrow": "Galaxy Waterpark",
     "title": "Selamat Datang di Website Galaxy Waterpark",
     "description": "Nikmati wahana air, kolam, dan pengalaman terbaik di Yogyakarta.",
-    "image_url": "/images/figma/hero-final.png",
+    "image_url": "/images/figma/hero-final.webp",
     "cta_label": "Lihat Promo",
     "cta_href": "#promo",
     "secondary_cta_label": "Lihat Wahana",
@@ -32,22 +32,22 @@
     {
       "id": "family",
       "label": "Keluarga",
-      "image_url": "/images/figma/family-desktop.png",
-      "mobile_image_url": "/images/figma/family-mobile.png",
+      "image_url": "/images/figma/family-desktop.webp",
+      "mobile_image_url": "/images/figma/family-mobile.webp",
       "href": "/katalog/family"
     },
     {
       "id": "sports-wellness",
       "label": "Olahraga & Kebugaran",
-      "image_url": "/images/figma/pool-desktop.png",
-      "mobile_image_url": "/images/figma/pool-mobile.png",
+      "image_url": "/images/figma/pool-desktop.webp",
+      "mobile_image_url": "/images/figma/pool-mobile.webp",
       "href": "/katalog/sports-wellness"
     },
     {
       "id": "facilities",
       "label": "Fasilitas",
-      "image_url": "/images/figma/facility-final.png",
-      "mobile_image_url": "/images/figma/facility-final.png",
+      "image_url": "/images/figma/facility-final.webp",
+      "mobile_image_url": "/images/figma/facility-final.webp",
       "href": "/katalog/facilities"
     }
   ],
@@ -86,7 +86,7 @@
       "id": "weekday-splash-1",
       "title": "Weekday Splash",
       "description": "Promo Weekday Splash Galaxy Waterpark.",
-      "image_url": "/images/figma/promo-final.png",
+      "image_url": "/images/figma/promo-final.webp",
       "image_alt": "Poster promo Weekday Splash Galaxy Waterpark",
       "href": "/promo"
     },
@@ -94,7 +94,7 @@
       "id": "weekday-splash-2",
       "title": "Weekday Splash",
       "description": "Promo Weekday Splash Galaxy Waterpark.",
-      "image_url": "/images/figma/promo-final.png",
+      "image_url": "/images/figma/promo-final.webp",
       "image_alt": "Poster promo Weekday Splash Galaxy Waterpark",
       "href": "/promo"
     },
@@ -102,7 +102,7 @@
       "id": "weekday-splash-3",
       "title": "Weekday Splash",
       "description": "Promo Weekday Splash Galaxy Waterpark.",
-      "image_url": "/images/figma/promo-final.png",
+      "image_url": "/images/figma/promo-final.webp",
       "image_alt": "Poster promo Weekday Splash Galaxy Waterpark",
       "href": "/promo"
     },
@@ -110,7 +110,7 @@
       "id": "weekday-splash-4",
       "title": "Weekday Splash",
       "description": "Promo Weekday Splash Galaxy Waterpark.",
-      "image_url": "/images/figma/promo-final.png",
+      "image_url": "/images/figma/promo-final.webp",
       "image_alt": "Poster promo Weekday Splash Galaxy Waterpark",
       "href": "/promo"
     }
@@ -121,7 +121,7 @@
       "title": "Dive into Happiness",
       "description": "Nikmati liburan sekolah seru dengan berbagai wahana permainan air interaktif dan games berhadiah menarik khusus untuk buah hati Anda!",
       "excerpt": "Nikmati liburan sekolah seru dengan berbagai wahana...",
-      "image_url": "/images/figma/event-final.png",
+      "image_url": "/images/figma/event-final.webp",
       "image_alt": "Poster acara Dive into Happiness Galaxy Waterpark",
       "href": "/event"
     },
@@ -130,7 +130,7 @@
       "title": "Dive into Happiness",
       "description": "Nikmati liburan sekolah seru dengan berbagai wahana permainan air interaktif dan games berhadiah menarik khusus untuk buah hati Anda!",
       "excerpt": "Nikmati liburan sekolah seru dengan berbagai wahana...",
-      "image_url": "/images/figma/event-final.png",
+      "image_url": "/images/figma/event-final.webp",
       "image_alt": "Poster acara Dive into Happiness Galaxy Waterpark",
       "href": "/event"
     },
@@ -139,7 +139,7 @@
       "title": "Dive into Happiness",
       "description": "Nikmati liburan sekolah seru dengan berbagai wahana permainan air interaktif dan games berhadiah menarik khusus untuk buah hati Anda!",
       "excerpt": "Nikmati liburan sekolah seru dengan berbagai wahana...",
-      "image_url": "/images/figma/event-final.png",
+      "image_url": "/images/figma/event-final.webp",
       "image_alt": "Poster acara Dive into Happiness Galaxy Waterpark",
       "href": "/event"
     },
@@ -148,7 +148,7 @@
       "title": "Dive into Happiness",
       "description": "Nikmati liburan sekolah seru dengan berbagai wahana permainan air interaktif dan games berhadiah menarik khusus untuk buah hati Anda!",
       "excerpt": "Nikmati liburan sekolah seru dengan berbagai wahana...",
-      "image_url": "/images/figma/event-final.png",
+      "image_url": "/images/figma/event-final.webp",
       "image_alt": "Poster acara Dive into Happiness Galaxy Waterpark",
       "href": "/event"
     }
@@ -164,9 +164,9 @@
         "emphasis": "9 Desember 2014"
       }
     ],
-    "image_url": "/images/figma/about-final.png",
+    "image_url": "/images/figma/about-final.webp",
     "image_alt": "Wahana seluncuran air Galaxy Waterpark",
-    "backdrop_url": "/images/figma/landing/about-backdrop.png"
+    "backdrop_url": "/images/figma/landing/about-backdrop.webp"
   },
   "reviews": [
     {
@@ -276,52 +276,52 @@
       {
         "id": "partner-1",
         "name": "The English Cut Clothing Company of Savile Row",
-        "image_url": "/images/figma/landing/partner-academy.png"
+        "image_url": "/images/figma/landing/partner-academy.webp"
       },
       {
         "id": "partner-2",
         "name": "Swim Team Academy",
-        "image_url": "/images/figma/landing/partner-academy.png"
+        "image_url": "/images/figma/landing/partner-academy.webp"
       },
       {
         "id": "partner-3",
         "name": "Aqua Club",
-        "image_url": "/images/figma/landing/partner-academy.png"
+        "image_url": "/images/figma/landing/partner-academy.webp"
       },
       {
         "id": "partner-4",
         "name": "Jogja Swim",
-        "image_url": "/images/figma/landing/partner-academy.png"
+        "image_url": "/images/figma/landing/partner-academy.webp"
       },
       {
         "id": "partner-5",
         "name": "Komunitas Olahraga Air Yogyakarta",
-        "image_url": "/images/figma/landing/partner-academy.png"
+        "image_url": "/images/figma/landing/partner-academy.webp"
       },
       {
         "id": "partner-6",
         "name": "Pelangi Kids",
-        "image_url": "/images/figma/landing/partner-academy.png"
+        "image_url": "/images/figma/landing/partner-academy.webp"
       },
       {
         "id": "partner-7",
         "name": "Sekolah Renang Generasi Sehat",
-        "image_url": "/images/figma/landing/partner-academy.png"
+        "image_url": "/images/figma/landing/partner-academy.webp"
       },
       {
         "id": "partner-8",
         "name": "Wahana Sport",
-        "image_url": "/images/figma/landing/partner-academy.png"
+        "image_url": "/images/figma/landing/partner-academy.webp"
       },
       {
         "id": "partner-9",
         "name": "Liburan Keluarga",
-        "image_url": "/images/figma/landing/partner-academy.png"
+        "image_url": "/images/figma/landing/partner-academy.webp"
       },
       {
         "id": "partner-10",
         "name": "Galaxy Friends",
-        "image_url": "/images/figma/landing/partner-academy.png"
+        "image_url": "/images/figma/landing/partner-academy.webp"
       }
     ]
   },

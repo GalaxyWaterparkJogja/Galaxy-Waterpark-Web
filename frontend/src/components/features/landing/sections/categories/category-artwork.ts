@@ -9,16 +9,16 @@ type Artwork = {
 
 // Crops describe the supplied photos, independently of category IDs and ordering.
 const artwork: Record<string, Artwork> = {
-  "/images/figma/family-desktop.png": {
+  "/images/figma/family-desktop.webp": {
     mobile: ["155.65%", "165.12%", "0", "-20.62%"],
     desktop: ["198.89%", "114.99%", "-23.38%", "-6.77%"],
   },
-  "/images/figma/pool-desktop.png": {
+  "/images/figma/pool-desktop.webp": {
     mobile: ["100%", "141.58%", "0", "-28.87%"],
     desktop: ["277.11%", "106.30%", "-141.11%", "-1.94%"],
     inset: "11px",
   },
-  "/images/figma/facility-final.png": {
+  "/images/figma/facility-final.webp": {
     mobile: ["202.62%", "190.71%", "-65.17%", "-53.97%"],
     desktop: ["395.04%", "151.18%", "-151.98%", "-29.15%"],
     inset: "17px",

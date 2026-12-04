@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const image = group.images[0]
     ? `/images/figma/catalog/${group.images[0]}`
-    : "/images/figma/family-desktop.png";
+    : "/images/figma/family-desktop.webp";
 
   return {
     title: `${group.title} — Wahana & Fasilitas`,

@@ -25,14 +25,14 @@ export const metadata: Metadata = {
     description:
       "Dapatkan promo tiket masuk terbaru, diskon pelajar, paket rombongan keluarga, dan penawaran spesial liburan di Galaxy Waterpark Yogyakarta.",
     url: "/promo",
-    images: ["/images/figma/promo-final.png"],
+    images: ["/images/figma/promo-final.webp"],
   },
   twitter: {
     card: "summary_large_image",
     title: "Promo Tiket & Penawaran Spesial | Galaxy Waterpark Yogyakarta",
     description:
       "Cek daftar promo aktif, diskon tiket masuk, dan voucher spesial di Galaxy Waterpark Yogyakarta.",
-    images: ["/images/figma/promo-final.png"],
+    images: ["/images/figma/promo-final.webp"],
   },
 };
 

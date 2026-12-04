@@ -19,8 +19,8 @@ export const ACCEPTED_SOURCE_TYPES = [
 
 export const ACCEPTED_SOURCE_INPUT = ACCEPTED_SOURCE_TYPES.join(",");
 
-/** Exported WebP quality; visually lossless for photos at card sizes. */
-export const WEBP_QUALITY = 0.86;
+/** Exported WebP quality; visually crisp for photos at card sizes while keeping payload light. */
+export const WEBP_QUALITY = 0.78;
 
 export class ImageProcessingError extends Error {
   constructor(message: string) {

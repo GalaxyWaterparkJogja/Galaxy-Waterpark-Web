@@ -78,7 +78,7 @@ export default async function Home() {
       profile?.description?.trim() ||
       "Taman rekreasi air keluarga di Banguntapan, Bantul, Daerah Istimewa Yogyakarta dengan wahana kolam ombak, kolam arus, perosotan seru, dan kolam renang olympic.",
     url: siteUrl,
-    image: toAbsoluteSiteUrl("/images/figma/hero-final.png", siteUrl),
+    image: toAbsoluteSiteUrl("/images/figma/hero-final.webp", siteUrl),
     ...(telephone ? { telephone } : {}),
     ...(sameAs.length > 0 ? { sameAs } : {}),
     address: {

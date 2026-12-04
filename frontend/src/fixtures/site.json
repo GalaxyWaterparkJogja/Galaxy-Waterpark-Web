@@ -5,9 +5,9 @@
     "href": "/",
     "home_label": "Galaxy Waterpark — Kembali ke beranda",
     "logo": {
-      "src": "/images/figma/layout/brand-source.png",
-      "width": 1080,
-      "height": 889
+      "src": "/images/figma/layout/brand-source.webp",
+      "width": 360,
+      "height": 296
     }
   },
   "navigation": [

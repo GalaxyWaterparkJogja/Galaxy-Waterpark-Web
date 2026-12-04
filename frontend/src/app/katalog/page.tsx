@@ -29,14 +29,14 @@ export const metadata: Metadata = {
     description:
       "Daftar lengkap wahana permainan air keluarga, kolam olahraga olympic, dan fasilitas di Galaxy Waterpark Yogyakarta.",
     url: "/katalog",
-    images: ["/images/figma/family-desktop.png"],
+    images: ["/images/figma/family-desktop.webp"],
   },
   twitter: {
     card: "summary_large_image",
     title: "Wahana & Fasilitas | Galaxy Waterpark Yogyakarta",
     description:
       "Daftar lengkap wahana permainan air keluarga, kolam olahraga olympic, dan fasilitas di Galaxy Waterpark Yogyakarta.",
-    images: ["/images/figma/family-desktop.png"],
+    images: ["/images/figma/family-desktop.webp"],
   },
 };
 

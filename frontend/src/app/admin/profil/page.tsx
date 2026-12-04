@@ -31,7 +31,7 @@ export default function AdminProfilPage() {
 
   const defaultAboutText = initialAboutParagraphs.map((p) => p.text).join("\n\n");
   const defaultAboutImage =
-    landingData.about?.image_url || "/images/figma/about-final.png";
+    landingData.about?.image_url || "/images/figma/about-final.webp";
   const defaultWhatsapp = siteData.contacts?.whatsapp?.label || "+6281234567890";
 
   // Committed state

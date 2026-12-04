@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import styles from "./hero.module.css";
 
-const fallbackImage = "/images/figma/hero-final.png";
+const fallbackImage = "/images/figma/hero-final.webp";
 
 export function HeroImage({ src }: { src: string }) {
   const [failed, setFailed] = useState(false);

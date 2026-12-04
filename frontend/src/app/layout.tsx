@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     url: "/",
     images: [
       {
-        url: "/images/figma/hero-final.png",
+        url: "/images/figma/hero-final.webp",
         width: 1440,
         height: 900,
         alt: "Suasana wahana air di Galaxy Waterpark Yogyakarta",
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
     title: "Galaxy Waterpark Yogyakarta — Taman Rekreasi Air Keluarga",
     description:
       "Informasi resmi tiket masuk, jam buka, wahana air, dan promo spesial Galaxy Waterpark Yogyakarta.",
-    images: ["/images/figma/hero-final.png"],
+    images: ["/images/figma/hero-final.webp"],
   },
 };
 

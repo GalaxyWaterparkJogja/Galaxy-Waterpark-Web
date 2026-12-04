@@ -38,7 +38,7 @@ export const IMAGE_FRAMES = {
     label: "Kartu katalog",
     width: 168,
     height: 225,
-    outputWidth: 840,
+    outputWidth: 720,
     source: {
       file: "src/components/features/katalog/katalog.module.css",
       declaration: "aspect-ratio: 168 / 225;",
@@ -49,7 +49,7 @@ export const IMAGE_FRAMES = {
     label: "Kartu promo",
     width: 174,
     height: 216.336,
-    outputWidth: 960,
+    outputWidth: 840,
     source: {
       file: "src/components/features/promo/promo.module.css",
       declaration: "aspect-ratio: 174 / 216.336;",
@@ -60,7 +60,7 @@ export const IMAGE_FRAMES = {
     label: "Kartu event",
     width: 174,
     height: 213.309,
-    outputWidth: 960,
+    outputWidth: 840,
     source: {
       file: "src/components/features/event/event.module.css",
       declaration: "aspect-ratio: 174 / 213.309;",
@@ -74,7 +74,7 @@ export const IMAGE_FRAMES = {
     // gallery card in the Figma "Dokumentasi" frame (518 x 409).
     width: 518,
     height: 409,
-    outputWidth: 1400,
+    outputWidth: 1200,
     source: { figma: "341:2544" },
   },
   partner: {
@@ -82,7 +82,7 @@ export const IMAGE_FRAMES = {
     label: "Logo mitra",
     width: 1,
     height: 1,
-    outputWidth: 512,
+    outputWidth: 384,
     shape: "circle",
     source: {
       file: "src/components/features/landing/sections/partners/partners.module.css",
@@ -95,7 +95,7 @@ export const IMAGE_FRAMES = {
     label: "Foto Tentang Kami",
     width: 414,
     height: 285,
-    outputWidth: 1400,
+    outputWidth: 1200,
     source: {
       file: "src/components/features/landing/sections/about/about.module.css",
       declaration: "aspect-ratio: 414 / 285;",

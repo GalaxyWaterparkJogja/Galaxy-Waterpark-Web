@@ -64,7 +64,7 @@ export default function AdminLoginPage() {
         <div className={styles.heroImageContainer}>
           <div className={styles.heroImageWrapper}>
             <Image
-              src="/images/figma/about-final.png"
+              src="/images/figma/about-final.webp"
               alt="Wahana Seluncuran Galaxy Waterpark"
               width={520}
               height={520}

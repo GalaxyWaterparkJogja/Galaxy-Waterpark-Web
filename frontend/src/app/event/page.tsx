@@ -30,14 +30,14 @@ export const metadata: Metadata = {
     description:
       "Jadwal acara terbaru, kompetisi, dan hiburan keluarga di Galaxy Waterpark Yogyakarta.",
     url: "/event",
-    images: ["/images/figma/event-final.png"],
+    images: ["/images/figma/event-final.webp"],
   },
   twitter: {
     card: "summary_large_image",
     title: "Event & Agenda Kegiatan | Galaxy Waterpark Yogyakarta",
     description:
       "Jadwal acara terbaru, kompetisi, dan hiburan keluarga di Galaxy Waterpark Yogyakarta.",
-    images: ["/images/figma/event-final.png"],
+    images: ["/images/figma/event-final.webp"],
   },
 };
 

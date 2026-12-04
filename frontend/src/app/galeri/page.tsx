@@ -25,14 +25,14 @@ export const metadata: Metadata = {
     description:
       "Kumpulan foto suasana wahana air, kolam keluarga, dan fasilitas di Galaxy Waterpark Yogyakarta.",
     url: "/galeri",
-    images: ["/images/figma/gallery/lazy-river.png"],
+    images: ["/images/figma/gallery/lazy-river.webp"],
   },
   twitter: {
     card: "summary_large_image",
     title: "Galeri Foto | Galaxy Waterpark Yogyakarta",
     description:
       "Kumpulan foto suasana wahana air, kolam keluarga, dan fasilitas di Galaxy Waterpark Yogyakarta.",
-    images: ["/images/figma/gallery/lazy-river.png"],
+    images: ["/images/figma/gallery/lazy-river.webp"],
   },
 };
 

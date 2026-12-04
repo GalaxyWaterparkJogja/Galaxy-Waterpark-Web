@@ -34,8 +34,8 @@ export function About({ content }: { content: LandingAbout }) {
           <Image
             src={content.backdrop_url}
             alt=""
-            width={3024}
-            height={3024}
+            width={1200}
+            height={1200}
             sizes="(min-width: 769px) 800px, 100vw"
           />
         </div>
