@@ -104,7 +104,7 @@ export async function apiClient<T>(
 
   let response: Response;
   try {
-    response = await fetch(url, {
+    const fetchOptions: RequestInit = {
       ...customConfig,
       signal: combinedSignal,
       headers: {
@@ -112,7 +112,11 @@ export async function apiClient<T>(
         "Content-Type": "application/json",
         ...headers,
       },
-    });
+    };
+    if (!fetchOptions.cache && !("next" in fetchOptions && fetchOptions.next)) {
+      fetchOptions.cache = "no-store";
+    }
+    response = await fetch(url, fetchOptions);
   } finally {
     cleanup?.();
   }

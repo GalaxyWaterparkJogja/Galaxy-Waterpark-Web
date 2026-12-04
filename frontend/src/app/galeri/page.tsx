@@ -3,7 +3,8 @@ import { GaleriPage as GaleriView } from "@/components/features/galeri/galeri-pa
 import { getSiteUrl, serializeJsonLd, toAbsoluteSiteUrl } from "@/lib/seo";
 import { getSafeGalleryPhotos } from "@/services/content-service";
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
+export const fetchCache = "force-no-store";
 
 export const metadata: Metadata = {
   title: "Galeri Foto Wahana & Suasana",

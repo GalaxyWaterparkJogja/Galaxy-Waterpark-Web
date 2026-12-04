@@ -1,3 +1,4 @@
+import { cache } from "react";
 import catalogFixture from "@/fixtures/catalog.json";
 import {
   catalogItems,
@@ -8,7 +9,6 @@ import type { CatalogGroupData, CatalogItemData } from "@/types/public-pages";
 import { apiClient, resolveApiAssetUrl } from "./api-client";
 
 const imageRoot = "/images/figma/catalog";
-const PUBLIC_CATALOG_REVALIDATE_SECONDS = 60;
 
 export type PublicCatalogRecordsMap = Partial<
   Record<CatalogGroup["id"], PublicCatalogRecord[]>
@@ -55,12 +55,12 @@ export async function fetchPublicCatalog(
         ? "/public/facilities"
         : "/public/hydrotherapy";
   const response = await apiClient<PublicCatalogRecord[]>(endpoint, {
-    next: { revalidate: PUBLIC_CATALOG_REVALIDATE_SECONDS },
+    cache: "no-store",
   });
   return response.data;
 }
 
-export async function fetchAllPublicCatalogs(): Promise<PublicCatalogRecordsMap> {
+export const fetchAllPublicCatalogs = cache(async (): Promise<PublicCatalogRecordsMap> => {
   const [wahana, hydrotherapy, fasilitas] = await Promise.allSettled([
     fetchPublicCatalog("wahana"),
     fetchPublicCatalog("hydrotherapy"),
@@ -75,7 +75,7 @@ export async function fetchAllPublicCatalogs(): Promise<PublicCatalogRecordsMap>
   if (fasilitas.status === "fulfilled") records.facilities = fasilitas.value;
 
   return records;
-}
+});
 
 export function toCatalogItem(
   record: PublicCatalogRecord,

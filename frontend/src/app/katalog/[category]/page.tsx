@@ -8,15 +8,12 @@ import {
 } from "@/services/catalog-service";
 import { getSiteUrl, serializeJsonLd, toAbsoluteSiteUrl } from "@/lib/seo";
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
+export const fetchCache = "force-no-store";
 
 type Props = {
   params: Promise<{ category: string }>;
 };
-
-export function generateStaticParams() {
-  return catalogGroups.map((group) => ({ category: group.id }));
-}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { category } = await params;

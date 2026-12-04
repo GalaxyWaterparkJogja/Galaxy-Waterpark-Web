@@ -1,3 +1,4 @@
+import { cache } from "react";
 import landingFixture from "@/fixtures/landing.json";
 import type { LandingContent, LandingLocationIcon } from "@/types/landing";
 import {
@@ -7,8 +8,6 @@ import {
   toPromotionCard,
 } from "./promo-event-service";
 import { apiClient, resolveApiAssetUrl } from "./api-client";
-
-const PUBLIC_LANDING_REVALIDATE_SECONDS = 60;
 
 /**
  * Maximum approved reviews fetched and rendered on the landing carousel.
@@ -120,25 +119,21 @@ function locationIcon(value: string): LandingLocationIcon {
   throw new Error(`Unknown landing location icon: ${value}`);
 }
 
-export async function fetchPublicProfile(): Promise<PublicProfileRecord | null> {
+export const fetchPublicProfile = cache(async (): Promise<PublicProfileRecord | null> => {
   try {
-    const requestOptions =
-      typeof window === "undefined"
-        ? { next: { revalidate: PUBLIC_LANDING_REVALIDATE_SECONDS } }
-        : { cache: "no-store" as const };
     const response = await apiClient<PublicProfileRecord>(
       "/public/profile",
-      requestOptions,
+      { cache: "no-store" },
     );
     return response.data ?? null;
   } catch {
     return null;
   }
-}
+});
 
 // The landing fixture remains the source for static sections; dynamic content
-// is refreshed from the public content API with 60s ISR revalidation.
-export async function getLandingContent(): Promise<LandingContent> {
+// is fetched fresh on every request from the public content API.
+export const getLandingContent = cache(async (): Promise<LandingContent> => {
   const [
     promotions,
     events,
@@ -152,19 +147,19 @@ export async function getLandingContent(): Promise<LandingContent> {
     fetchPublicEvents(),
     fetchPublicProfile(),
     apiClient<PublicTicketRecord[]>("/public/tickets", {
-      next: { revalidate: PUBLIC_LANDING_REVALIDATE_SECONDS },
+      cache: "no-store",
     }),
     apiClient<PublicScheduleRecord>("/public/schedule", {
-      next: { revalidate: PUBLIC_LANDING_REVALIDATE_SECONDS },
+      cache: "no-store",
     }).catch(() => ({ data: null as PublicScheduleRecord | null })),
     apiClient<PublicPartnerResponse>("/public/partners", {
-      next: { revalidate: PUBLIC_LANDING_REVALIDATE_SECONDS },
+      cache: "no-store",
     }).catch(() => ({
       data: { description: null, items: [] } as PublicPartnerResponse,
     })),
     apiClient<PublicReviewRecord[]>("/public/reviews", {
       params: { limit: LANDING_REVIEWS_LIMIT },
-      next: { revalidate: PUBLIC_LANDING_REVALIDATE_SECONDS },
+      cache: "no-store",
     })
       .then((response) => ({
         ok: true as const,
@@ -271,4 +266,4 @@ export async function getLandingContent(): Promise<LandingContent> {
     },
   } satisfies LandingContent;
   return structuredClone(content);
-}
+});

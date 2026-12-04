@@ -3,7 +3,8 @@ import { PromoPage as PromoView } from "@/components/features/promo/promo-page";
 import { getSiteUrl, serializeJsonLd, toAbsoluteSiteUrl } from "@/lib/seo";
 import { getSafePromotions } from "@/services/content-service";
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
+export const fetchCache = "force-no-store";
 
 export const metadata: Metadata = {
   title: "Promo Tiket & Penawaran Spesial",

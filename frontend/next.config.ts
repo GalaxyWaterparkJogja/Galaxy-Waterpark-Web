@@ -32,6 +32,9 @@ const nextConfig: NextConfig = {
     webpackBuildWorker: false,
     workerThreads: true,
     staticGenerationMaxConcurrency: 1,
+    staleTimes: {
+      dynamic: 0,
+    },
   },
   allowedDevOrigins:
     configuredDevOrigins.length > 0

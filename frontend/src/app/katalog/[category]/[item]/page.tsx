@@ -1,30 +1,19 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { KatalogPage as KatalogView } from "@/components/features/katalog/katalog-page";
-import {
-  catalogGroups,
-  catalogItems,
-} from "@/components/features/katalog/catalog-data";
+import { catalogGroups } from "@/components/features/katalog/catalog-data";
 import {
   fetchAllPublicCatalogs,
   resolveCatalogItemsForGroup,
 } from "@/services/catalog-service";
 import { getSiteUrl, serializeJsonLd, toAbsoluteSiteUrl } from "@/lib/seo";
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
+export const fetchCache = "force-no-store";
 
 type Props = {
   params: Promise<{ category: string; item: string }>;
 };
-
-export function generateStaticParams() {
-  return catalogGroups.flatMap((group) =>
-    catalogItems(group).map((entry) => ({
-      category: group.id,
-      item: entry.id,
-    })),
-  );
-}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { category, item: itemId } = await params;

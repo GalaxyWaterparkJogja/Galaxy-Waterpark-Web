@@ -8,7 +8,8 @@ import {
 } from "@/lib/seo";
 import { getSafeEvents } from "@/services/content-service";
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
+export const fetchCache = "force-no-store";
 
 export const metadata: Metadata = {
   title: "Event & Agenda Kegiatan",

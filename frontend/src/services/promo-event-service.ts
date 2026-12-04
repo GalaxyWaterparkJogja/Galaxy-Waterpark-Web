@@ -24,8 +24,6 @@ function toExcerpt(description: string): string {
   return `${normalized.slice(0, 97).trimEnd()}...`;
 }
 
-const PUBLIC_PROMO_EVENT_REVALIDATE_SECONDS = 60;
-
 export function toPromotionCard(record: PublicPromoEvent): PromotionCard {
   const description = record.description || "";
   const terms = record.terms || description;
@@ -59,14 +57,14 @@ export function toEventCard(record: PublicPromoEvent): EventCard {
 
 export async function fetchPublicPromotions(): Promise<PublicPromoEvent[]> {
   const response = await apiClient<PublicPromoEvent[]>("/public/promotions", {
-    next: { revalidate: PUBLIC_PROMO_EVENT_REVALIDATE_SECONDS },
+    cache: "no-store",
   });
   return response.data;
 }
 
 export async function fetchPublicEvents(): Promise<PublicPromoEvent[]> {
   const response = await apiClient<PublicPromoEvent[]>("/public/events", {
-    next: { revalidate: PUBLIC_PROMO_EVENT_REVALIDATE_SECONDS },
+    cache: "no-store",
   });
   return response.data;
 }

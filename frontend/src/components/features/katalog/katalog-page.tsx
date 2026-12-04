@@ -116,9 +116,11 @@ export function KatalogPage({
   const hasServerRecords = Boolean(
     initialCatalogRecords && Object.keys(initialCatalogRecords).length > 0,
   );
-  const [catalogRecords, setCatalogRecords] = useState<PublicCatalogRecordsMap>(
-    initialCatalogRecords ?? {},
-  );
+  const [clientCatalogRecords, setClientCatalogRecords] =
+    useState<PublicCatalogRecordsMap>({});
+  const catalogRecords = hasServerRecords
+    ? (initialCatalogRecords as PublicCatalogRecordsMap)
+    : clientCatalogRecords;
 
   useEffect(() => {
     if (hasServerRecords) return;
@@ -126,7 +128,7 @@ export function KatalogPage({
     void fetchAllPublicCatalogs()
       .then((records) => {
         if (!active || Object.keys(records).length === 0) return;
-        setCatalogRecords(records);
+        setClientCatalogRecords(records);
       })
       .catch(() => {
         // Static catalog data remains available if the API is unavailable.

@@ -12,7 +12,8 @@ import {
 } from "@/services/content-service";
 import { fetchPublicProfile } from "@/services/landing-service";
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
+export const fetchCache = "force-no-store";
 
 export async function GET() {
   const [content, profile, catalogRecords, promos, events] = await Promise.all([
@@ -48,7 +49,7 @@ export async function GET() {
     status: 200,
     headers: {
       "Content-Type": "text/markdown; charset=utf-8",
-      "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",
+      "Cache-Control": "no-store, no-cache, must-revalidate",
     },
   });
 }
