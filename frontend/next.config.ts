@@ -19,6 +19,13 @@ const securityHeaders = [
   },
 ];
 
+const noEdgeCacheHeaders = [
+  {
+    key: "Cache-Control",
+    value: "private, no-cache, no-store, max-age=0, must-revalidate",
+  },
+];
+
 const nextConfig: NextConfig = {
   reactCompiler: true,
   poweredByHeader: false,
@@ -51,15 +58,36 @@ const nextConfig: NextConfig = {
         headers: securityHeaders,
       },
       {
+        source: "/admin",
+        headers: [
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+          ...noEdgeCacheHeaders,
+        ],
+      },
+      {
         source: "/admin/:path*",
         headers: [
           { key: "X-Robots-Tag", value: "noindex, nofollow" },
-          {
-            key: "Cache-Control",
-            value: "private, no-cache, no-store, max-age=0, must-revalidate",
-          },
+          ...noEdgeCacheHeaders,
         ],
       },
+      // Keep Next.js server-side ISR caching active (x-nextjs-cache: HIT) while
+      // preventing Hostinger hCDN and browsers from serving stale HTML in front
+      // of on-demand revalidation. Static assets (/_next/static, /images) stay cached.
+      ...[
+        "/",
+        "/galeri",
+        "/promo",
+        "/event",
+        "/katalog",
+        "/katalog/:path*",
+        "/ulasan",
+        "/sitemap.xml",
+        "/llms.txt",
+      ].map((source) => ({
+        source,
+        headers: noEdgeCacheHeaders,
+      })),
     ];
   },
 };
