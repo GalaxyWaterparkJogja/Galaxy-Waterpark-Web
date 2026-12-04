@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import { PromoPage as PromoView } from "@/components/features/promo/promo-page";
 import { getSiteUrl, serializeJsonLd, toAbsoluteSiteUrl } from "@/lib/seo";
 import { getSafePromotions } from "@/services/content-service";
 
-export const dynamic = "force-dynamic";
-export const fetchCache = "force-no-store";
+export const fetchCache = "default-cache";
 
 export const metadata: Metadata = {
   title: "Promo Tiket & Penawaran Spesial",
@@ -37,6 +37,7 @@ export const metadata: Metadata = {
 };
 
 export default async function PromoPage() {
+  await connection();
   const siteUrl = getSiteUrl();
   const promos = await getSafePromotions();
 

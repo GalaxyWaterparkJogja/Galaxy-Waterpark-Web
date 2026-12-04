@@ -1,4 +1,5 @@
 import { cache } from "react";
+import { PUBLIC_CACHE_TAGS } from "@/lib/cache-tags";
 import catalogFixture from "@/fixtures/catalog.json";
 import {
   catalogItems,
@@ -54,9 +55,14 @@ export async function fetchPublicCatalog(
       : type === "fasilitas"
         ? "/public/facilities"
         : "/public/hydrotherapy";
-  const response = await apiClient<PublicCatalogRecord[]>(endpoint, {
-    cache: "no-store",
-  });
+  const requestOptions: RequestInit =
+    typeof window === "undefined"
+      ? {
+          cache: "force-cache",
+          next: { tags: [PUBLIC_CACHE_TAGS.catalogs] },
+        }
+      : { cache: "no-store" };
+  const response = await apiClient<PublicCatalogRecord[]>(endpoint, requestOptions);
   return response.data;
 }
 

@@ -1,3 +1,4 @@
+import { PUBLIC_CACHE_TAGS } from "@/lib/cache-tags";
 import type { GalleryPhoto } from "@/types/public-pages";
 import { apiClient, resolveApiAssetUrl } from "./api-client";
 
@@ -12,7 +13,8 @@ interface PublicGalleryRecord {
 
 export async function getGalleryPhotos(): Promise<GalleryPhoto[]> {
   const response = await apiClient<PublicGalleryRecord[]>("/public/gallery", {
-    cache: "no-store",
+    cache: "force-cache",
+    next: { tags: [PUBLIC_CACHE_TAGS.gallery] },
   });
 
   return response.data.map((record) => ({

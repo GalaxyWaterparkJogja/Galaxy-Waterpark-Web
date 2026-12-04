@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { catalogGroups } from "@/components/features/katalog/catalog-data";
 import { renderLlmsTxt } from "@/lib/llms-txt";
 import { getSiteUrl } from "@/lib/seo";
@@ -12,10 +13,10 @@ import {
 } from "@/services/content-service";
 import { fetchPublicProfile } from "@/services/landing-service";
 
-export const dynamic = "force-dynamic";
-export const fetchCache = "force-no-store";
+export const fetchCache = "default-cache";
 
 export async function GET() {
+  await connection();
   const [content, profile, catalogRecords, promos, events] = await Promise.all([
     getSafeLandingContent(),
     fetchPublicProfile(),

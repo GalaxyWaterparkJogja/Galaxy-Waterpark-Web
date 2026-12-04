@@ -1,3 +1,8 @@
+import {
+  resolveRevalidationTargets,
+  type RevalidationTargets,
+} from "./cache-tags";
+
 export interface AdminIdentity {
   id: number;
   name: string;
@@ -31,6 +36,32 @@ function getAdminApiBaseUrl(): string {
   const baseUrl = (configuredUrl || "http://127.0.0.1:8000").replace(/\/+$/, "");
 
   return baseUrl.replace(/\/api$/i, "");
+}
+
+const MUTATION_METHODS = new Set(["POST", "PATCH", "PUT", "DELETE"]);
+const REVALIDATE_TIMEOUT_MS = 3_000;
+
+async function triggerPublicRevalidation(
+  token: string,
+  targets: RevalidationTargets,
+): Promise<void> {
+  if (typeof window === "undefined") return;
+  if (targets.tags.length === 0 && targets.paths.length === 0) return;
+
+  try {
+    await fetch("/api/revalidate", {
+      method: "POST",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(targets),
+      signal: AbortSignal.timeout(REVALIDATE_TIMEOUT_MS),
+    });
+  } catch {
+    // Never block or fail an already-persisted admin save if cache invalidation fails transiently.
+  }
 }
 
 export async function adminApiRequest<T>(
@@ -90,6 +121,12 @@ export async function adminApiRequest<T>(
       validationMessage || payload.message || `Permintaan gagal (${response.status}).`,
       response.status,
     );
+  }
+
+  const method = (options.method ?? "GET").toUpperCase();
+  if (token && MUTATION_METHODS.has(method)) {
+    const targets = resolveRevalidationTargets(endpoint);
+    await triggerPublicRevalidation(token, targets);
   }
 
   return payload.data as T;

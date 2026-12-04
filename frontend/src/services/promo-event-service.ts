@@ -1,3 +1,4 @@
+import { PUBLIC_CACHE_TAGS } from "@/lib/cache-tags";
 import { apiClient, resolveApiAssetUrl } from "./api-client";
 import type { EventCard, PromotionCard } from "@/types/public-pages";
 
@@ -57,14 +58,16 @@ export function toEventCard(record: PublicPromoEvent): EventCard {
 
 export async function fetchPublicPromotions(): Promise<PublicPromoEvent[]> {
   const response = await apiClient<PublicPromoEvent[]>("/public/promotions", {
-    cache: "no-store",
+    cache: "force-cache",
+    next: { tags: [PUBLIC_CACHE_TAGS.promotions] },
   });
   return response.data;
 }
 
 export async function fetchPublicEvents(): Promise<PublicPromoEvent[]> {
   const response = await apiClient<PublicPromoEvent[]>("/public/events", {
-    cache: "no-store",
+    cache: "force-cache",
+    next: { tags: [PUBLIC_CACHE_TAGS.events] },
   });
   return response.data;
 }

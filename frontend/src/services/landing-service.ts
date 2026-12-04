@@ -1,4 +1,5 @@
 import { cache } from "react";
+import { PUBLIC_CACHE_TAGS } from "@/lib/cache-tags";
 import landingFixture from "@/fixtures/landing.json";
 import type { LandingContent, LandingLocationIcon } from "@/types/landing";
 import {
@@ -121,9 +122,16 @@ function locationIcon(value: string): LandingLocationIcon {
 
 export const fetchPublicProfile = cache(async (): Promise<PublicProfileRecord | null> => {
   try {
+    const requestOptions: RequestInit =
+      typeof window === "undefined"
+        ? {
+            cache: "force-cache",
+            next: { tags: [PUBLIC_CACHE_TAGS.profile] },
+          }
+        : { cache: "no-store" };
     const response = await apiClient<PublicProfileRecord>(
       "/public/profile",
-      { cache: "no-store" },
+      requestOptions,
     );
     return response.data ?? null;
   } catch {
@@ -132,7 +140,7 @@ export const fetchPublicProfile = cache(async (): Promise<PublicProfileRecord | 
 });
 
 // The landing fixture remains the source for static sections; dynamic content
-// is fetched fresh on every request from the public content API.
+// is cached in Next.js Data Cache and invalidated on-demand when an admin saves.
 export const getLandingContent = cache(async (): Promise<LandingContent> => {
   const [
     promotions,
@@ -147,19 +155,23 @@ export const getLandingContent = cache(async (): Promise<LandingContent> => {
     fetchPublicEvents(),
     fetchPublicProfile(),
     apiClient<PublicTicketRecord[]>("/public/tickets", {
-      cache: "no-store",
+      cache: "force-cache",
+      next: { tags: [PUBLIC_CACHE_TAGS.tickets] },
     }),
     apiClient<PublicScheduleRecord>("/public/schedule", {
-      cache: "no-store",
+      cache: "force-cache",
+      next: { tags: [PUBLIC_CACHE_TAGS.schedule] },
     }).catch(() => ({ data: null as PublicScheduleRecord | null })),
     apiClient<PublicPartnerResponse>("/public/partners", {
-      cache: "no-store",
+      cache: "force-cache",
+      next: { tags: [PUBLIC_CACHE_TAGS.partners] },
     }).catch(() => ({
       data: { description: null, items: [] } as PublicPartnerResponse,
     })),
     apiClient<PublicReviewRecord[]>("/public/reviews", {
       params: { limit: LANDING_REVIEWS_LIMIT },
-      cache: "no-store",
+      cache: "force-cache",
+      next: { tags: [PUBLIC_CACHE_TAGS.reviews] },
     })
       .then((response) => ({
         ok: true as const,

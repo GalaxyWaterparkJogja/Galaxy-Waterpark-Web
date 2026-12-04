@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { LandingPage } from "@/components/features/landing/landing-page";
 import {
   BUSINESS_ADDRESS,
@@ -15,10 +16,10 @@ import { getSafeLandingContent } from "@/services/content-service";
 import { fetchPublicProfile } from "@/services/landing-service";
 import type { LandingReview, LandingTicket } from "@/types/landing";
 
-export const dynamic = "force-dynamic";
-export const fetchCache = "force-no-store";
+export const fetchCache = "default-cache";
 
 export default async function Home() {
+  await connection();
   const siteUrl = getSiteUrl();
   const [content, profile] = await Promise.all([
     getSafeLandingContent(),

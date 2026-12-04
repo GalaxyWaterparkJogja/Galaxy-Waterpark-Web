@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { connection } from "next/server";
 import { catalogGroups } from "@/components/features/katalog/catalog-data";
 import {
   fetchAllPublicCatalogs,
@@ -6,10 +7,10 @@ import {
 } from "@/services/catalog-service";
 import { getSiteUrl } from "@/lib/seo";
 
-export const dynamic = "force-dynamic";
-export const fetchCache = "force-no-store";
+export const fetchCache = "default-cache";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  await connection();
   const siteUrl = getSiteUrl();
   const now = new Date();
   const catalogRecords = await fetchAllPublicCatalogs();
