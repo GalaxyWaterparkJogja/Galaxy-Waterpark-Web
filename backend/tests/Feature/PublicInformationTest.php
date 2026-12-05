@@ -219,4 +219,36 @@ class PublicInformationTest extends TestCase
             ->assertJsonPath('meta.limit', 20)
             ->assertJsonPath('meta.returned', 20);
     }
+
+    public function test_active_events_remain_public_after_end_date_passes(): void
+    {
+        DB::table('promos_events')->insert([
+            [
+                'title' => 'Event Lampau Aktif',
+                'type' => 'event',
+                'start_date' => '2020-01-01',
+                'end_date' => '2020-01-05',
+                'is_active' => true,
+                'created_at' => now(),
+            ],
+            [
+                'title' => 'Event Nonaktif',
+                'type' => 'event',
+                'start_date' => '2020-01-01',
+                'end_date' => '2020-01-05',
+                'is_active' => false,
+                'created_at' => now(),
+            ],
+        ]);
+
+        $this->getJson('/public/events')
+            ->assertOk()
+            ->assertJsonCount(1, 'data')
+            ->assertJsonPath('data.0.title', 'Event Lampau Aktif');
+
+        $this->getJson('/public/home')
+            ->assertOk()
+            ->assertJsonCount(1, 'data.events')
+            ->assertJsonPath('data.events.0.title', 'Event Lampau Aktif');
+    }
 }

@@ -318,15 +318,10 @@ class PublicController extends Controller
 
     private function activeEvents()
     {
-        $now = now();
-
         return DB::table('promos_events')
             ->select('id', 'title', 'description', 'banner_image as image_url', 'start_date as starts_at', 'end_date as ends_at')
             ->where('type', 'event')
             ->where('is_active', true)
-            ->where(function ($query) use ($now): void {
-                $query->whereNull('end_date')->orWhere('end_date', '>=', $now);
-            })
             ->orderBy('starts_at')
             ->get();
     }
