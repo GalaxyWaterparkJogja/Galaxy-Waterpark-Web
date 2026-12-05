@@ -105,8 +105,7 @@ export default function AdminLoginPage() {
             </svg>
             <p className={styles.alertText}>
               <strong>Pemberitahuan Keamanan:</strong> Akses terbatas hanya
-              untuk staf berwenang. Semua aktivitas log dipantau oleh Tim IT
-              Operasional.
+              untuk staf berwenang.
             </p>
           </div>
 
@@ -119,7 +118,7 @@ export default function AdminLoginPage() {
 
             <div className={styles.formGroup}>
               <label htmlFor="email" className={styles.label}>
-                ID Staf / Alamat Email Resmi
+                ID / Username / Email
                 <RequiredMark />
               </label>
               <div className={styles.inputGroup}>
@@ -143,7 +142,6 @@ export default function AdminLoginPage() {
                   Kata Sandi / Password
                   <RequiredMark />
                 </label>
-                <span className={styles.forgotLink}>Gunakan akun admin terdaftar</span>
               </div>
               <div className={styles.inputGroup}>
                 <LockIcon size={18} className={styles.inputIcon} />
