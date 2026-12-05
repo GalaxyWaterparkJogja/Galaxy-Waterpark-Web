@@ -2,6 +2,9 @@
 
 Official web application and content management dashboard for **Galaxy Waterpark Yogyakarta**.
 
+> [!NOTE]
+> **Repository History:** This repository contains a squashed baseline snapshot of the production-ready Hostinger build plus subsequent commits (`6ebb363` onward), rather than the full prior development commit history.
+
 ## Architecture
 
 - **`frontend/`** — Next.js 16 (App Router, React 19, TypeScript) public site & admin dashboard.
