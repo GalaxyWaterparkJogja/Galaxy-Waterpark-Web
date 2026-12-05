@@ -8,7 +8,7 @@ Official web application and content management dashboard for **Galaxy Waterpark
 ## Architecture
 
 - **`frontend/`** — Next.js 16 (App Router, React 19, TypeScript) public site & admin dashboard.
-  - Public routes (`/`, `/katalog`, `/promo`, `/event`, `/galeri`, `/ulasan`, `/sitemap.xml`, `/llms.txt`) use 60-second ISR with on-demand cache revalidation (`/api/revalidate`) triggered automatically when admins create, update, or delete content.
+  - Public routes (`/`, `/katalog`, `/promo`, `/event`, `/galeri`, `/ulasan`, `/sitemap.xml`, `/llms.txt`) use on-demand ISR (with a 1-hour safety-net TTL) invalidated automatically via a secret-authenticated server-to-server webhook (`/api/revalidate`) from Laravel whenever content is created, edited, deleted, or deployed (`php artisan public-cache:revalidate`).
   - Client-side image optimization converts uploaded images to WebP before upload.
 - **`backend/`** — Laravel 12 REST API (PHP 8.2+, Sanctum authentication, MySQL/SQLite).
   - Public content endpoints (`/public/*`) and authenticated admin CRUD/moderation endpoints (`/admin/*`).

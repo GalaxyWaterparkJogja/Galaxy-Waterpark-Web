@@ -13,6 +13,7 @@ Connect the GitHub repository in Hostinger **Node.js Web Apps** with:
 - **Environment Variables:**
   - `NEXT_PUBLIC_API_URL=https://apigalaxytesting271126.trpl25.com`
   - `NEXT_PUBLIC_SITE_URL=https://galaxytesting271126.trpl25.com`
+  - `REVALIDATE_SECRET=<shared-secret-matching-backend>`
   - `NODE_OPTIONS=--max-old-space-size=1536`
 
 ## Backend (`apigalaxytesting271126.trpl25.com`)

@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\PublicCacheTag;
 use App\Models\User;
+use App\Services\PublicCacheInvalidator;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -14,6 +16,10 @@ use Illuminate\Validation\Rules\Password;
 
 class AdminController extends Controller
 {
+    public function __construct(
+        private readonly PublicCacheInvalidator $publicCacheInvalidator,
+    ) {}
+
     public function login(Request $request): JsonResponse
     {
         $credentials = $request->validate([
@@ -217,6 +223,8 @@ class AdminController extends Controller
                 'updated_at' => now(),
             ]);
         }
+
+        $this->publicCacheInvalidator->invalidateTags([PublicCacheTag::Profile]);
 
         return $this->companyContact();
     }

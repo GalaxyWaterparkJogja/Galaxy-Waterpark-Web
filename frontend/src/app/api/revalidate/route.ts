@@ -1,68 +1,41 @@
+import { timingSafeEqual } from "node:crypto";
 import { revalidatePath, revalidateTag } from "next/cache";
 import { NextResponse, type NextRequest } from "next/server";
 import {
-  ALL_PUBLIC_CACHE_TAGS,
   isKnownPublicCacheTag,
-  type RevalidationPathTarget,
+  resolveAllRevalidationTargets,
+  resolveTargetsForTags,
+  type PublicCacheTag,
 } from "@/lib/cache-tags";
-import { getApiBaseUrl } from "@/services/api-client";
-
-const ALLOWED_PATHS = new Set([
-  "/",
-  "/katalog",
-  "/katalog/family",
-  "/katalog/sports-wellness",
-  "/katalog/facilities",
-  "/katalog/[category]",
-  "/katalog/[category]/[item]",
-  "/promo",
-  "/event",
-  "/galeri",
-  "/sitemap.xml",
-  "/llms.txt",
-]);
 
 interface RevalidateBody {
   all?: boolean;
   tags?: unknown;
-  paths?: unknown;
 }
 
-async function verifyAdminBearerToken(authHeader: string): Promise<boolean> {
-  const response = await fetch(`${getApiBaseUrl()}/admin/account`, {
-    method: "GET",
-    headers: {
-      Accept: "application/json",
-      Authorization: authHeader,
-    },
-    cache: "no-store",
-    signal: AbortSignal.timeout(8_000),
-  });
-  return response.ok;
+function hasValidSecret(provided: string, expected: string): boolean {
+  const providedBuf = Buffer.from(provided, "utf8");
+  const expectedBuf = Buffer.from(expected, "utf8");
+  if (providedBuf.length !== expectedBuf.length) {
+    return false;
+  }
+  return timingSafeEqual(providedBuf, expectedBuf);
 }
 
 export async function POST(request: NextRequest) {
-  const authHeader = request.headers.get("authorization")?.trim() ?? "";
-  if (!/^Bearer\s+\S+$/i.test(authHeader)) {
+  const expectedSecret = process.env.REVALIDATE_SECRET?.trim() ?? "";
+  if (!expectedSecret) {
+    return NextResponse.json(
+      { revalidated: false, message: "Revalidation secret is not configured." },
+      { status: 503, headers: { "Cache-Control": "no-store" } },
+    );
+  }
+
+  const providedSecret =
+    request.headers.get("x-revalidate-secret")?.trim() ?? "";
+  if (!providedSecret || !hasValidSecret(providedSecret, expectedSecret)) {
     return NextResponse.json(
       { revalidated: false, message: "Unauthorized." },
-      { status: 401, headers: { "Cache-Control": "no-store" } },
-    );
-  }
-
-  let authorized = false;
-  try {
-    authorized = await verifyAdminBearerToken(authHeader);
-  } catch {
-    return NextResponse.json(
-      { revalidated: false, message: "Authentication backend unavailable." },
-      { status: 502, headers: { "Cache-Control": "no-store" } },
-    );
-  }
-
-  if (!authorized) {
-    return NextResponse.json(
-      { revalidated: false, message: "Forbidden." },
       { status: 401, headers: { "Cache-Control": "no-store" } },
     );
   }
@@ -74,49 +47,32 @@ export async function POST(request: NextRequest) {
     body = { all: true };
   }
 
-  const tags = body.all
-    ? [...ALL_PUBLIC_CACHE_TAGS]
-    : Array.isArray(body.tags)
-      ? body.tags.filter(
-          (tag): tag is (typeof ALL_PUBLIC_CACHE_TAGS)[number] =>
-            typeof tag === "string" && isKnownPublicCacheTag(tag),
-        )
-      : [];
+  const targets = body.all
+    ? resolveAllRevalidationTargets()
+    : resolveTargetsForTags(
+        Array.isArray(body.tags)
+          ? body.tags.filter(
+              (tag): tag is PublicCacheTag =>
+                typeof tag === "string" && isKnownPublicCacheTag(tag),
+            )
+          : [],
+      );
 
-  const paths: RevalidationPathTarget[] = body.all
-    ? [{ path: "/", type: "layout" }]
-    : Array.isArray(body.paths)
-      ? body.paths.filter((entry): entry is RevalidationPathTarget => {
-          if (!entry || typeof entry !== "object") return false;
-          const candidate = entry as { path?: unknown; type?: unknown };
-          if (
-            typeof candidate.path !== "string" ||
-            !ALLOWED_PATHS.has(candidate.path)
-          ) {
-            return false;
-          }
-          return (
-            candidate.type === undefined ||
-            candidate.type === "page" ||
-            candidate.type === "layout"
-          );
-        })
-      : [];
-
-  for (const tag of tags) {
+  for (const tag of targets.tags) {
     // Expire immediately so the next request pulls fresh data synchronously.
     revalidateTag(tag, { expire: 0 });
   }
 
-  for (const target of paths) {
+  for (const target of targets.paths) {
     revalidatePath(target.path, target.type);
   }
 
   return NextResponse.json(
     {
       revalidated: true,
-      tags,
-      paths,
+      tags: targets.tags,
+      paths: targets.paths,
+      warmPaths: targets.warmPaths,
       now: Date.now(),
     },
     { status: 200, headers: { "Cache-Control": "no-store" } },

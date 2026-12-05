@@ -1,4 +1,7 @@
-import { PUBLIC_CACHE_TAGS } from "@/lib/cache-tags";
+import {
+  PUBLIC_CACHE_TAGS,
+  PUBLIC_ISR_REVALIDATE_SECONDS,
+} from "@/lib/cache-tags";
 import type { GalleryPhoto } from "@/types/public-pages";
 import { apiClient, resolveApiAssetUrl } from "./api-client";
 
@@ -11,7 +14,7 @@ interface PublicGalleryRecord {
   event_date?: string | null;
 }
 
-const PUBLIC_GALLERY_REVALIDATE_SECONDS = 60;
+const PUBLIC_GALLERY_REVALIDATE_SECONDS = PUBLIC_ISR_REVALIDATE_SECONDS;
 
 export async function getGalleryPhotos(): Promise<GalleryPhoto[]> {
   const response = await apiClient<PublicGalleryRecord[]>("/public/gallery", {

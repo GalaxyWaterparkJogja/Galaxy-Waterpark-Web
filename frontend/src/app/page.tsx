@@ -15,7 +15,7 @@ import { getSafeLandingContent } from "@/services/content-service";
 import { fetchPublicProfile } from "@/services/landing-service";
 import type { LandingReview, LandingTicket } from "@/types/landing";
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 export default async function Home() {
   const siteUrl = getSiteUrl();

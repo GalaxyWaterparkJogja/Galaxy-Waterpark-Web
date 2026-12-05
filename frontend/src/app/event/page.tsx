@@ -8,7 +8,7 @@ import {
 } from "@/lib/seo";
 import { getSafeEvents } from "@/services/content-service";
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Event & Agenda Kegiatan",

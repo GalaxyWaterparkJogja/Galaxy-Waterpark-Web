@@ -4,71 +4,59 @@ import {
   ALL_PUBLIC_CACHE_TAGS,
   PUBLIC_CACHE_TAGS,
   isKnownPublicCacheTag,
-  resolveRevalidationTargets,
+  resolveAllRevalidationTargets,
+  resolveTargetsForTags,
 } from "./cache-tags.ts";
 
-test("resolveRevalidationTargets maps every admin content mutation to matching tags and paths", () => {
-  assert.deepEqual(resolveRevalidationTargets("/admin/catalogs/12").tags, [
-    PUBLIC_CACHE_TAGS.catalogs,
-  ]);
-  assert.deepEqual(resolveRevalidationTargets("/admin/promos-events").tags, [
-    PUBLIC_CACHE_TAGS.promotions,
-    PUBLIC_CACHE_TAGS.events,
-    PUBLIC_CACHE_TAGS.partners,
-  ]);
-  assert.deepEqual(resolveRevalidationTargets("/admin/partner-description").tags, [
-    PUBLIC_CACHE_TAGS.partners,
-  ]);
-  assert.deepEqual(resolveRevalidationTargets("/admin/profile").tags, [
-    PUBLIC_CACHE_TAGS.profile,
-  ]);
-  assert.deepEqual(resolveRevalidationTargets("/admin/company-contact").tags, [
-    PUBLIC_CACHE_TAGS.profile,
-  ]);
-  assert.deepEqual(resolveRevalidationTargets("/admin/schedule").tags, [
-    PUBLIC_CACHE_TAGS.schedule,
-  ]);
-  assert.deepEqual(resolveRevalidationTargets("/admin/tickets/4").tags, [
-    PUBLIC_CACHE_TAGS.tickets,
-  ]);
-  assert.deepEqual(resolveRevalidationTargets("/admin/gallery/7?foo=1").tags, [
-    PUBLIC_CACHE_TAGS.gallery,
-  ]);
-  assert.deepEqual(resolveRevalidationTargets("/admin/reviews/3").tags, [
-    PUBLIC_CACHE_TAGS.reviews,
-  ]);
-  assert.deepEqual(resolveRevalidationTargets("/admin/catalogs/12").warmPaths, [
+test("resolveTargetsForTags maps each public cache tag to its affected paths and warmPaths", () => {
+  const catalog = resolveTargetsForTags([PUBLIC_CACHE_TAGS.catalogs]);
+  assert.deepEqual(catalog.tags, [PUBLIC_CACHE_TAGS.catalogs]);
+  assert.deepEqual(catalog.warmPaths, [
     "/katalog",
     "/katalog/family",
     "/katalog/sports-wellness",
     "/katalog/facilities",
   ]);
-  assert.deepEqual(resolveRevalidationTargets("/admin/gallery/7?foo=1").warmPaths, [
-    "/galeri",
+  assert.ok(catalog.paths.some((p) => p.path === "/katalog/[category]" && p.type === "page"));
+  assert.ok(catalog.paths.some((p) => p.path === "/katalog/[category]/[item]" && p.type === "page"));
+  assert.ok(catalog.paths.some((p) => p.path === "/sitemap.xml"));
+
+  const gallery = resolveTargetsForTags([PUBLIC_CACHE_TAGS.gallery]);
+  assert.deepEqual(gallery.warmPaths, ["/galeri"]);
+  assert.deepEqual(gallery.paths, [{ path: "/galeri" }]);
+
+  const promoAndEvent = resolveTargetsForTags([
+    PUBLIC_CACHE_TAGS.promotions,
+    PUBLIC_CACHE_TAGS.events,
+    PUBLIC_CACHE_TAGS.promotions,
   ]);
-  assert.deepEqual(resolveRevalidationTargets("/admin/promos-events").warmPaths, [
-    "/",
-    "/promo",
-    "/event",
+  assert.deepEqual(promoAndEvent.tags, [
+    PUBLIC_CACHE_TAGS.promotions,
+    PUBLIC_CACHE_TAGS.events,
   ]);
+  assert.deepEqual(promoAndEvent.warmPaths, ["/", "/promo", "/event"]);
+  assert.equal(
+    promoAndEvent.paths.filter((p) => p.path === "/").length,
+    1,
+  );
 });
 
-test("resolveRevalidationTargets ignores auth/account endpoints", () => {
-  assert.deepEqual(resolveRevalidationTargets("/admin/login"), {
-    tags: [],
-    paths: [],
-    warmPaths: [],
-  });
-  assert.deepEqual(resolveRevalidationTargets("/admin/logout"), {
-    tags: [],
-    paths: [],
-    warmPaths: [],
-  });
-  assert.deepEqual(resolveRevalidationTargets("/admin/account"), {
-    tags: [],
-    paths: [],
-    warmPaths: [],
-  });
+test("resolveAllRevalidationTargets covers every public cache tag and concrete public route", () => {
+  const all = resolveAllRevalidationTargets();
+  assert.deepEqual(all.tags, [...ALL_PUBLIC_CACHE_TAGS]);
+  assert.ok(all.paths.some((p) => p.path === "/" && p.type === "layout"));
+  for (const route of [
+    "/",
+    "/katalog",
+    "/katalog/family",
+    "/katalog/sports-wellness",
+    "/katalog/facilities",
+    "/promo",
+    "/event",
+    "/galeri",
+  ]) {
+    assert.ok(all.warmPaths.includes(route), `missing warmPath ${route}`);
+  }
 });
 
 test("isKnownPublicCacheTag validates against allowlisted public tags only", () => {

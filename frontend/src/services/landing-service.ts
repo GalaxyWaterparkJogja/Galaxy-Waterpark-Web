@@ -1,5 +1,8 @@
 import { cache } from "react";
-import { PUBLIC_CACHE_TAGS } from "@/lib/cache-tags";
+import {
+  PUBLIC_CACHE_TAGS,
+  PUBLIC_ISR_REVALIDATE_SECONDS,
+} from "@/lib/cache-tags";
 import landingFixture from "@/fixtures/landing.json";
 import type { LandingContent, LandingLocationIcon } from "@/types/landing";
 import {
@@ -10,7 +13,7 @@ import {
 } from "./promo-event-service";
 import { apiClient, resolveApiAssetUrl } from "./api-client";
 
-const PUBLIC_LANDING_REVALIDATE_SECONDS = 60;
+const PUBLIC_LANDING_REVALIDATE_SECONDS = PUBLIC_ISR_REVALIDATE_SECONDS;
 
 /**
  * Maximum approved reviews fetched and rendered on the landing carousel.

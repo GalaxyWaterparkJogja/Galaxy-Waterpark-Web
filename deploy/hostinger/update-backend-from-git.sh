@@ -70,4 +70,7 @@ php artisan optimize:clear
 php artisan config:cache
 php artisan route:cache
 
+echo "==> Revalidating frontend public ISR cache..."
+php artisan public-cache:revalidate --allow-unconfigured || echo "WARNING: Frontend public cache revalidation failed."
+
 echo "==> Backend update complete."

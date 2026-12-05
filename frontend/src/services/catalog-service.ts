@@ -1,5 +1,8 @@
 import { cache } from "react";
-import { PUBLIC_CACHE_TAGS } from "@/lib/cache-tags";
+import {
+  PUBLIC_CACHE_TAGS,
+  PUBLIC_ISR_REVALIDATE_SECONDS,
+} from "@/lib/cache-tags";
 import catalogFixture from "@/fixtures/catalog.json";
 import {
   catalogItems,
@@ -10,7 +13,7 @@ import type { CatalogGroupData, CatalogItemData } from "@/types/public-pages";
 import { apiClient, resolveApiAssetUrl } from "./api-client";
 
 const imageRoot = "/images/figma/catalog";
-const PUBLIC_CATALOG_REVALIDATE_SECONDS = 60;
+const PUBLIC_CATALOG_REVALIDATE_SECONDS = PUBLIC_ISR_REVALIDATE_SECONDS;
 
 export type PublicCatalogRecordsMap = Partial<
   Record<CatalogGroup["id"], PublicCatalogRecord[]>

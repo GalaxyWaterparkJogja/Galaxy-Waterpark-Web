@@ -6,7 +6,7 @@ import {
 } from "@/services/catalog-service";
 import { getSiteUrl } from "@/lib/seo";
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const siteUrl = getSiteUrl();

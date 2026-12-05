@@ -12,7 +12,7 @@ import {
 } from "@/services/content-service";
 import { fetchPublicProfile } from "@/services/landing-service";
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 export async function GET() {
   const [content, profile, catalogRecords, promos, events] = await Promise.all([

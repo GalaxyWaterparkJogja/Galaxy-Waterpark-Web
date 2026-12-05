@@ -74,17 +74,18 @@
   display: flex;
   flex-direction: column;
 }
+/* Keep the stored 174 / 213.309 ratio in the dialog: no max-height clamp (which
+   would crop it); the dialog itself scrolls when the content is taller. */
 .detailImage {
   position: relative;
   width: 100%;
   aspect-ratio: 174 / 213.309;
-  max-height: 48dvh;
   overflow: hidden;
 }
 .detailImage img {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
   object-fit: cover;
 }
 .detailBody {
@@ -120,10 +121,7 @@
     grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr);
   }
   .detailImage {
-    max-height: none;
-  }
-  .detailImage img {
-    height: 100%;
+    align-self: start;
   }
   .detailBody { padding:20px 20px 24px 24px; }
   .detailBody h3 { font-size:var(--type-section-size); line-height:28px; }
@@ -146,11 +144,12 @@
     letter-spacing: var(--type-section-desktop-tracking, -0.4px);
   }
   .grid { grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:60px; }
-  .card { display:grid; grid-template-columns:48% minmax(0,1fr); min-height:267px; border-radius:var(--radius-card); }
+  /* The image column keeps the stored 174 / 213.309 ratio, so the card height
+     follows the image instead of cropping or stretching it. */
+  .card { display:grid; grid-template-columns:48% minmax(0,1fr); border-radius:var(--radius-card); }
   .mobileOnly { display:none; }
-  .image { position:relative; aspect-ratio:auto; min-height:267px; border-radius:var(--radius-card); }
-  .image img { position:absolute; top:-9.36%; height:139.325%; object-fit:cover; }
-  .body { padding:32px 24px 56px; }
+  .image { position:relative; aspect-ratio:174 / 213.309; align-self:start; border-radius:var(--radius-card); }
+  .body { align-self:stretch; padding:32px 24px 56px; }
   .body h2 { font-size:var(--type-body-size); line-height:24px; }
   .full { display:block; font-size:var(--type-label-size); line-height:22px; margin-top:16px; }
   .excerpt { display:none; }

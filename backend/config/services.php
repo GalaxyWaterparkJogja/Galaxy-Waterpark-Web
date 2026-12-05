@@ -35,4 +35,10 @@ return [
         ],
     ],
 
+    'frontend_revalidation' => [
+        'url' => env('FRONTEND_REVALIDATE_URL', ''),
+        'secret' => env('REVALIDATE_SECRET', ''),
+        'timeout' => (int) env('FRONTEND_REVALIDATE_TIMEOUT', 8),
+    ],
+
 ];

@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\PublicCacheTag;
+use App\Services\PublicCacheInvalidator;
 use Illuminate\Contracts\Filesystem\Filesystem;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -28,6 +30,10 @@ class AdminContentController extends Controller
         'rejected' => ['archived'],
         'archived' => ['approved', 'rejected'],
     ];
+
+    public function __construct(
+        private readonly PublicCacheInvalidator $publicCacheInvalidator,
+    ) {}
 
     public function catalogs(): JsonResponse
     {
@@ -58,6 +64,8 @@ class AdminContentController extends Controller
 
             throw $exception;
         }
+
+        $this->publicCacheInvalidator->invalidateTags([PublicCacheTag::Catalogs]);
 
         return $this->record(DB::table('catalogs')->where('id', $id)->first(), 201);
     }
@@ -92,6 +100,8 @@ class AdminContentController extends Controller
             $this->deleteCatalogImage($record->image_path);
         }
 
+        $this->publicCacheInvalidator->invalidateTags([PublicCacheTag::Catalogs]);
+
         return $this->record(DB::table('catalogs')->where('id', $id)->first());
     }
 
@@ -103,6 +113,8 @@ class AdminContentController extends Controller
         if (is_string($record->image_path)) {
             $this->deleteCatalogImage($record->image_path);
         }
+
+        $this->publicCacheInvalidator->invalidateTags([PublicCacheTag::Catalogs]);
 
         return $this->deleted();
     }
@@ -139,6 +151,13 @@ class AdminContentController extends Controller
             throw $exception;
         }
 
+        $tag = PublicCacheTag::forPromoEventType($validated['type'] ?? null);
+        $this->publicCacheInvalidator->invalidateTags(
+            $tag !== null
+                ? [$tag]
+                : [PublicCacheTag::Promotions, PublicCacheTag::Events, PublicCacheTag::Partners],
+        );
+
         return $this->record(DB::table('promos_events')->where('id', $id)->first(), 201);
     }
 
@@ -172,6 +191,16 @@ class AdminContentController extends Controller
             $this->deletePromotionEventImage($record->banner_image);
         }
 
+        $tags = array_values(array_filter([
+            PublicCacheTag::forPromoEventType(is_string($record->type) ? $record->type : null),
+            PublicCacheTag::forPromoEventType(isset($validated['type']) && is_string($validated['type']) ? $validated['type'] : null),
+        ]));
+        $this->publicCacheInvalidator->invalidateTags(
+            $tags !== []
+                ? $tags
+                : [PublicCacheTag::Promotions, PublicCacheTag::Events, PublicCacheTag::Partners],
+        );
+
         return $this->record(DB::table('promos_events')->where('id', $id)->first());
     }
 
@@ -183,6 +212,13 @@ class AdminContentController extends Controller
         if (is_string($record->banner_image)) {
             $this->deletePromotionEventImage($record->banner_image);
         }
+
+        $tag = PublicCacheTag::forPromoEventType(is_string($record->type) ? $record->type : null);
+        $this->publicCacheInvalidator->invalidateTags(
+            $tag !== null
+                ? [$tag]
+                : [PublicCacheTag::Promotions, PublicCacheTag::Events, PublicCacheTag::Partners],
+        );
 
         return $this->deleted();
     }
@@ -215,6 +251,8 @@ class AdminContentController extends Controller
         } else {
             DB::table('company_profiles')->where('id', $profileId)->update($changes);
         }
+
+        $this->publicCacheInvalidator->invalidateTags([PublicCacheTag::Partners]);
 
         return $this->partnerDescription();
     }
@@ -297,6 +335,8 @@ class AdminContentController extends Controller
             $this->deleteProfileImage($oldImagePath);
         }
 
+        $this->publicCacheInvalidator->invalidateTags([PublicCacheTag::Profile]);
+
         return $this->profile();
     }
 
@@ -329,6 +369,8 @@ class AdminContentController extends Controller
         } else {
             DB::table('company_profiles')->where('id', $profileId)->update($validated);
         }
+
+        $this->publicCacheInvalidator->invalidateTags([PublicCacheTag::Schedule]);
 
         return $this->schedule();
     }
@@ -383,6 +425,8 @@ class AdminContentController extends Controller
             'updated_by' => $request->user()->getAuthIdentifier(),
         ]);
 
+        $this->publicCacheInvalidator->invalidateTags([PublicCacheTag::Tickets]);
+
         return $this->record(DB::table('ticket_prices')->where('id', $id)->first());
     }
 
@@ -412,6 +456,8 @@ class AdminContentController extends Controller
 
             throw $exception;
         }
+
+        $this->publicCacheInvalidator->invalidateTags([PublicCacheTag::Gallery]);
 
         return $this->record(DB::table('galleries')->where('id', $id)->first(), 201);
     }
@@ -448,6 +494,8 @@ class AdminContentController extends Controller
             $this->deleteGalleryImage($record->image_path);
         }
 
+        $this->publicCacheInvalidator->invalidateTags([PublicCacheTag::Gallery]);
+
         return $this->record(DB::table('galleries')->where('id', $id)->first());
     }
 
@@ -460,6 +508,8 @@ class AdminContentController extends Controller
         if (is_string($record->image_path)) {
             $this->deleteGalleryImage($record->image_path);
         }
+
+        $this->publicCacheInvalidator->invalidateTags([PublicCacheTag::Gallery]);
 
         return $this->deleted();
     }
@@ -561,6 +611,8 @@ class AdminContentController extends Controller
             'moderated_by' => $request->user()->getAuthIdentifier(),
             'updated_at' => now(),
         ]);
+
+        $this->publicCacheInvalidator->invalidateTags([PublicCacheTag::Reviews]);
 
         return $this->record(DB::table('reviews')->where('id', $id)->first());
     }

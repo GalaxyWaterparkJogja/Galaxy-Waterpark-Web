@@ -35,3 +35,22 @@ test("the neutral background is the Figma Neutral/200 token used by the styleshe
   );
   assert.match(tokens, /--color-surface-muted:\s*#e2e8f0/i);
 });
+
+test("every public event card keeps the event frame ratio without cropping or stretching", () => {
+  const { width, height } = IMAGE_FRAMES.event;
+  const ratio = `aspect-ratio: ${width} / ${height};`;
+  const sheets = [
+    "src/components/features/event/event.module.css",
+    "src/components/features/landing/sections/events/events.module.css",
+  ];
+
+  for (const file of sheets) {
+    const css = readFileSync(resolve(frontendRoot, file), "utf8");
+    assert.ok(css.includes(ratio), `${file}: missing "${ratio}"`);
+    // Any other ratio, a stretched image or a fixed card height would distort the stored image.
+    assert.doesNotMatch(css, /aspect-ratio:\s*4\s*\/\s*5/, `${file}: 4 / 5 poster`);
+    assert.doesNotMatch(css, /object-fit:\s*fill/, `${file}: stretched image`);
+    assert.doesNotMatch(css, /min-height:\s*267px/, `${file}: fixed card height`);
+    assert.doesNotMatch(css, /height:\s*1[34]\d(\.\d+)?%/, `${file}: oversized image`);
+  }
+});

@@ -1,4 +1,7 @@
-import { PUBLIC_CACHE_TAGS } from "@/lib/cache-tags";
+import {
+  PUBLIC_CACHE_TAGS,
+  PUBLIC_ISR_REVALIDATE_SECONDS,
+} from "@/lib/cache-tags";
 import { apiClient, resolveApiAssetUrl } from "./api-client";
 import type { EventCard, PromotionCard } from "@/types/public-pages";
 
@@ -56,7 +59,7 @@ export function toEventCard(record: PublicPromoEvent): EventCard {
   };
 }
 
-const PUBLIC_PROMO_EVENT_REVALIDATE_SECONDS = 60;
+const PUBLIC_PROMO_EVENT_REVALIDATE_SECONDS = PUBLIC_ISR_REVALIDATE_SECONDS;
 
 export async function fetchPublicPromotions(): Promise<PublicPromoEvent[]> {
   const response = await apiClient<PublicPromoEvent[]>("/public/promotions", {
